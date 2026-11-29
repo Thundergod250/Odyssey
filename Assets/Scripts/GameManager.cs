@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public CameraMovement CameraMovement;
     public BuildPlacementController BuildPlacementController; 
     public ResourceManager ResourceManager;
+    public BuildingManager BuildingManager;
 
     private void Awake()
     {
