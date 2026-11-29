@@ -4,30 +4,42 @@ using UnityEngine;
 public class InfiniteHarvestable : HarvestableBase
 {
     [Header("Infinite Harvest Settings")]
-    [SerializeField] private float harvestInterval = 1f;
+    [SerializeField] private float harvestDuration = 1.5f;
 
     private Coroutine _harvestRoutine;
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        StopHarvesting();
+    }
 
     protected override void OnInteracted()
     {
         if (_harvestRoutine != null)
         {
-            StopCoroutine(_harvestRoutine);
-            _harvestRoutine = null;
+            StopHarvesting();
             return;
         }
 
         _harvestRoutine = StartCoroutine(HarvestLoop());
     }
 
+    private void StopHarvesting()
+    {
+        if (_harvestRoutine != null)
+        {
+            StopCoroutine(_harvestRoutine);
+            _harvestRoutine = null;
+        }
+        harvestProgress = 0f;
+    }
+
     private IEnumerator HarvestLoop()
     {
-        WaitForSeconds wait = new(Mathf.Max(0.05f, harvestInterval));
-
         while (true)
         {
-            GrantYields();
-            yield return wait;
+            yield return LoadHarvestRoutine(harvestDuration, GrantYields);
         }
     }
 }
