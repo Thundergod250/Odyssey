@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public abstract class HarvestableBase : MonoBehaviour
 {
@@ -18,6 +19,10 @@ public abstract class HarvestableBase : MonoBehaviour
     {
         new ResourceYield { amount = 1 }
     };
+
+    [Header("Overworld UI")]
+    [SerializeField] private GameObject loadingBarRoot;
+    [SerializeField] private Image fillRadial;
 
     [Header("Harvest Progress (0 to 1)")]
     [SerializeField] public float harvestProgress;
@@ -36,11 +41,15 @@ public abstract class HarvestableBase : MonoBehaviour
             Interactable.EvtOnInteract.AddListener(OnInteracted);
         else
             Debug.LogWarning($"[{GetType().Name}] Missing Interactables on {gameObject.name}.", this);
+
+        SetLoadingBarActive(false);
+        SetProgress(0f);
     }
 
     protected virtual void OnDisable()
     {
-        harvestProgress = 0f;
+        SetProgress(0f);
+        SetLoadingBarActive(false);
     }
 
     protected virtual void OnDestroy()
@@ -51,22 +60,37 @@ public abstract class HarvestableBase : MonoBehaviour
 
     protected abstract void OnInteracted();
 
+    protected void SetLoadingBarActive(bool active)
+    {
+        if (loadingBarRoot != null && loadingBarRoot.activeSelf != active)
+            loadingBarRoot.SetActive(active);
+    }
+
+    protected void SetProgress(float value)
+    {
+        harvestProgress = Mathf.Clamp01(value);
+        if (fillRadial != null)
+            fillRadial.fillAmount = harvestProgress;
+    }
+
     protected IEnumerator LoadHarvestRoutine(float duration, Action onCompleted)
     {
-        harvestProgress = 0f;
+        SetLoadingBarActive(true);
+        SetProgress(0f);
+
         float safeDuration = Mathf.Max(0.01f, duration);
         float elapsed = 0f;
 
         while (elapsed < safeDuration)
         {
             elapsed += Time.deltaTime;
-            harvestProgress = Mathf.Clamp01(elapsed / safeDuration);
+            SetProgress(elapsed / safeDuration);
             yield return null;
         }
 
-        harvestProgress = 1f;
+        SetProgress(1f);
         onCompleted?.Invoke();
-        harvestProgress = 0f;
+        SetProgress(0f);
     }
 
     protected void GrantYields()

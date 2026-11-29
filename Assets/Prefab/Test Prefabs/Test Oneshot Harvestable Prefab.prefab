@@ -147,6 +147,8 @@ MonoBehaviour:
     amount: 6
   - resourceData: {fileID: 11400000, guid: e15c46329cffd8f45b353e4b9c566527, type: 2}
     amount: 3
+  loadingBarRoot: {fileID: 2579410243574831480}
+  fillRadial: {fileID: 4333569610681745982}
   harvestProgress: 0
   harvestDuration: 2
 --- !u!1001 &3115302964023957405
@@ -246,8 +248,24 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9b1f5b4706c48924993d8cb2839726b3, type: 3}
+--- !u!1 &2579410243574831480 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 644050450912808677, guid: 9b1f5b4706c48924993d8cb2839726b3, type: 3}
+  m_PrefabInstance: {fileID: 3115302964023957405}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3802848646699251805 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2305184644066963392, guid: 9b1f5b4706c48924993d8cb2839726b3, type: 3}
   m_PrefabInstance: {fileID: 3115302964023957405}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4333569610681745982 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1664125226247755171, guid: 9b1f5b4706c48924993d8cb2839726b3, type: 3}
+  m_PrefabInstance: {fileID: 3115302964023957405}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

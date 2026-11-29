@@ -32,7 +32,8 @@ public class InfiniteHarvestable : HarvestableBase
             StopCoroutine(_harvestRoutine);
             _harvestRoutine = null;
         }
-        harvestProgress = 0f;
+        SetProgress(0f);
+        SetLoadingBarActive(false);
     }
 
     private IEnumerator HarvestLoop()
