@@ -44,16 +44,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44d19b6bf8e065d49960506e426a1231, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildPlacementController
-  greenGhostPrefab: {fileID: 0}
-  redGhostPrefab: {fileID: 0}
-  structurePrefab: {fileID: 0}
+  ghostPrefab: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
+  structurePrefab: {fileID: 2300029523762176661, guid: e6f4b3883f2adf646a330e5e4f46c547, type: 3}
+  validMaterial: {fileID: 2100000, guid: 2bdf3ec29f3338c4aa89c04d91b52aaa, type: 2}
+  invalidMaterial: {fileID: 2100000, guid: 57ee8da9b8b21a94ca99ea35b806f290, type: 2}
   targetCamera: {fileID: 0}
+  cameraMovement: {fileID: 0}
   groundMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
-  checkHalfExtents: {x: 0.5, y: 0.5, z: 0.5}
-  checkYOffset: 0.5
+    m_Bits: 1
+  groundOffset: 0.5
+  maxSlopeAngle: 15
+  ledgeTolerance: 0.25
   exitModeAfterPlace: 0

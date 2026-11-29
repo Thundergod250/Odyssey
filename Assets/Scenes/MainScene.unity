@@ -969,17 +969,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab5459159fa460a4a8592a80cba7a56b, type: 3}
---- !u!114 &1458273011 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6214971300484473635, guid: 25f53018fcd44194e89aefdc73de4b2f, type: 3}
-  m_PrefabInstance: {fileID: 2778260661301925047}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1554805278
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1441,18 +1430,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
-    - target: {fileID: 4176627369066704135, guid: 25f53018fcd44194e89aefdc73de4b2f, type: 3}
-      propertyPath: Button
-      value: 
-      objectReference: {fileID: 1458273011}
-    - target: {fileID: 4176627369066704135, guid: 25f53018fcd44194e89aefdc73de4b2f, type: 3}
-      propertyPath: buildButton
-      value: 
-      objectReference: {fileID: 1458273011}
-    - target: {fileID: 4176627369066704135, guid: 25f53018fcd44194e89aefdc73de4b2f, type: 3}
-      propertyPath: uiController
-      value: 
-      objectReference: {fileID: 2020610630}
     - target: {fileID: 4176627369066704135, guid: 25f53018fcd44194e89aefdc73de4b2f, type: 3}
       propertyPath: placementController
       value: 
@@ -2006,29 +1983,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3773365097504719742}
     - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
-      propertyPath: ghostPrefab
-      value: 
-      objectReference: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
-    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: targetCamera
       value: 
       objectReference: {fileID: 1858658822957560290}
     - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
-      propertyPath: validMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 2bdf3ec29f3338c4aa89c04d91b52aaa, type: 2}
-    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: cameraMovement
       value: 
       objectReference: {fileID: 3773365097504719742}
-    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
-      propertyPath: verticalOffset
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
-      propertyPath: invalidMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 57ee8da9b8b21a94ca99ea35b806f290, type: 2}
     - target: {fileID: 5549227254697660228, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: uiController
       value: 

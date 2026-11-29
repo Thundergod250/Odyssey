@@ -132,6 +132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UIBuilding
       objectReference: {fileID: 0}
+    - target: {fileID: 2678626814096939125, guid: d5f764a1017b125408f31e477780ac6a, type: 3}
+      propertyPath: uiController
+      value: 
+      objectReference: {fileID: 6438264842432312668}
     - target: {fileID: 8149109422907739345, guid: d5f764a1017b125408f31e477780ac6a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

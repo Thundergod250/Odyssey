@@ -123,30 +123,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: targetCamera
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: redGhostPrefab
-      value: 
-      objectReference: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: structurePrefab
-      value: 
-      objectReference: {fileID: 2300029523762176661, guid: e6f4b3883f2adf646a330e5e4f46c547, type: 3}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: greenGhostPrefab
-      value: 
-      objectReference: {fileID: 3457379999655974063, guid: 60b365bdbc8ac3d4bb36c5cf133f3fc7, type: 3}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: groundMask.m_Bits
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 6369588664086460863, guid: 20f52eaec22c22441a0dfaed47ff9671, type: 3}
-      propertyPath: obstacleMask.m_Bits
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
