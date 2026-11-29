@@ -2299,6 +2299,10 @@ PrefabInstance:
       propertyPath: uiController
       value: 
       objectReference: {fileID: 2020610630}
+    - target: {fileID: 5659324379641784772, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
+      propertyPath: targetCamera
+      value: 
+      objectReference: {fileID: 1858658822957560290}
     - target: {fileID: 8149272258372382502, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

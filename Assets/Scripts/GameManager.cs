@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     public BuildPlacementController BuildPlacementController; 
     public ResourceManager ResourceManager;
     public BuildingManager BuildingManager;
+    public BillboardManager BillboardManager;
 
     private void Awake()
     {
