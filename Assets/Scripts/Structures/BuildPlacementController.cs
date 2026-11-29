@@ -12,6 +12,7 @@ public class BuildPlacementController : MonoBehaviour
 
     [Header("Raycast & Layers")]
     [SerializeField] private Camera targetCamera;
+    [SerializeField] private CameraMovement cameraMovement;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private LayerMask obstacleMask;
 
@@ -19,7 +20,7 @@ public class BuildPlacementController : MonoBehaviour
     [SerializeField] private float groundOffset = 0.5f;
     [SerializeField] private float maxSlopeAngle = 15f;
     [SerializeField] private float ledgeTolerance = 0.25f;
-    [SerializeField] private bool exitModeAfterPlace = false;
+    [SerializeField] private bool exitModeAfterPlace = true;
 
     private GameObject ghost;
     private Renderer ghostRenderer;
@@ -29,32 +30,69 @@ public class BuildPlacementController : MonoBehaviour
     private Vector3 halfExtents = new(0.5f, 0.5f, 0.5f);
     private Quaternion rot = Quaternion.identity;
 
+    public bool IsPlacing => isPlacing;
+
     private void Awake()
     {
         if (targetCamera == null) targetCamera = Camera.main;
+        if (cameraMovement == null) cameraMovement = FindAnyObjectByType<CameraMovement>();
     }
 
     public void StartPlacement()
     {
-        StopPlacement();
         if (ghostPrefab == null) return;
 
+        DestroyGhost();
         isPlacing = true;
+        canPlace = false;
+
+        if (cameraMovement != null)
+            cameraMovement.SetMovementEnabled(false);
+
         ghost = Instantiate(ghostPrefab);
         ghostRenderer = ghost.GetComponentInChildren<Renderer>();
-        foreach (var col in ghost.GetComponentsInChildren<Collider>()) col.enabled = false;
+        foreach (var col in ghost.GetComponentsInChildren<Collider>())
+            col.enabled = false;
     }
 
-    public void StopPlacement()
+    /// <summary>
+    /// Central exit point for finishing, toggling off, or canceling build mode.
+    /// </summary>
+    public void ExitBuildMode(bool enableCameraMovement = true)
     {
         isPlacing = false;
         canPlace = false;
-        if (ghost != null) Destroy(ghost);
+        DestroyGhost();
+
+        if (cameraMovement != null)
+            cameraMovement.SetMovementEnabled(enableCameraMovement);
+    }
+
+    public void StopPlacement() => ExitBuildMode(true);
+
+    private void DestroyGhost()
+    {
+        if (ghost != null)
+        {
+            Destroy(ghost);
+            ghost = null;
+            ghostRenderer = null;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (isPlacing)
+            ExitBuildMode(true);
     }
 
     private void Update()
     {
         if (!isPlacing || ghost == null) return;
+
+        // Keep camera locked while actively placing structures
+        if (cameraMovement != null && cameraMovement.GetMovementEnabled())
+            cameraMovement.SetMovementEnabled(false);
 
         if (!TryGetGroundHit(out RaycastHit hit))
         {
@@ -75,7 +113,9 @@ public class BuildPlacementController : MonoBehaviour
         if (canPlace && WasLeftClickPressed() && structurePrefab != null)
         {
             Instantiate(structurePrefab, spawnPos, rot);
-            if (exitModeAfterPlace) StopPlacement();
+
+            if (exitModeAfterPlace)
+                ExitBuildMode(true);
         }
     }
 
@@ -141,15 +181,8 @@ public class BuildPlacementController : MonoBehaviour
         return true;
     }
 
-    private static bool WasLeftClickPressed()
-    {
-        if (GameManager.Instance != null && GameManager.Instance.InputManager != null)
-            return GameManager.Instance.InputManager.WasQuickClickReleased;
-
-        return Mouse.current != null
-            ? Mouse.current.leftButton.wasReleasedThisFrame
-            : Input.GetMouseButtonUp(0);
-    }
+    private static bool WasLeftClickPressed() =>
+        Mouse.current != null ? Mouse.current.leftButton.wasPressedThisFrame : Input.GetMouseButtonDown(0);
 
     private void OnDrawGizmosSelected()
     {

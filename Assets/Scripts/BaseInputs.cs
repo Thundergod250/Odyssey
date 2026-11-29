@@ -11,6 +11,7 @@ public class BaseInputs : MonoBehaviour
         if (inputManager != null)
         {
             inputManager.OnBuild.AddListener(OnBuildButtonPressed);
+            inputManager.OnRightClick.AddListener(OnRightClickPressed);
             inputManager.OnEscape.AddListener(OnEscapeButtonPressed);
         }
         else
@@ -24,22 +25,42 @@ public class BaseInputs : MonoBehaviour
         if (inputManager != null)
         {
             inputManager.OnBuild.RemoveListener(OnBuildButtonPressed);
+            inputManager.OnRightClick.RemoveListener(OnRightClickPressed);
             inputManager.OnEscape.RemoveListener(OnEscapeButtonPressed);
         }
     }
 
     private void OnBuildButtonPressed()
     {
+        if (placementController != null && placementController.IsPlacing)
+        {
+            // Return to building selection while keeping camera movement locked
+            placementController.ExitBuildMode(enableCameraMovement: false);
+
+            if (uiController != null)
+                uiController.OpenUI<UIBuilding>(this);
+            else
+                Debug.LogWarning("[BaseInputs] UIController reference is missing.", this);
+
+            return;
+        }
+
         if (uiController != null)
             uiController.ToggleUI<UIBuilding>(this);
         else
             Debug.LogWarning("[BaseInputs] UIController reference is missing.", this);
     }
 
+    private void OnRightClickPressed()
+    {
+        if (placementController != null && placementController.IsPlacing)
+            placementController.ExitBuildMode(enableCameraMovement: true);
+    }
+
     private void OnEscapeButtonPressed()
     {
         if (placementController != null)
-            placementController.StopPlacement();
+            placementController.ExitBuildMode(enableCameraMovement: true);
 
         if (uiController != null)
             uiController.CloseAllUI(this);

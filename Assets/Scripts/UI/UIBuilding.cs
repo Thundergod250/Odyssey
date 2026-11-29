@@ -32,9 +32,11 @@ public class UIBuilding : UIPanel
         else
             Debug.LogWarning("[UIBuilding] BuildPlacementController reference is missing.", this);
 
-        if (uiController != null)
-            uiController.CloseAllUI(this);
-        else if (GameManager.Instance != null && GameManager.Instance.UIController != null)
-            GameManager.Instance.UIController.CloseAllUI(this);
+        UIController activeUI = uiController != null
+            ? uiController
+            : (GameManager.Instance != null ? GameManager.Instance.UIController : null);
+
+        if (activeUI != null)
+            activeUI.CloseAllUI(this, keepCameraLocked: true);
     }
 }

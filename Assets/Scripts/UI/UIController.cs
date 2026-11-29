@@ -33,7 +33,7 @@ public class UIController : MonoBehaviour
             GameManager.Instance.CameraMovement.SetMovementEnabled(isActive);
     }
 
-    public void CloseAllUI(Object source = null, [CallerMemberName] string caller = "")
+    public void CloseAllUI(Object source = null, bool keepCameraLocked = false, [CallerMemberName] string caller = "")
     {
         foreach (UIPanel panel in _panels.Values)
             panel.Close();
@@ -43,7 +43,9 @@ public class UIController : MonoBehaviour
         if (UImainHUD != null)
             UImainHUD.gameObject.SetActive(true);
 
-        SetCameraMovementActive(true);
+        if (!keepCameraLocked)
+            SetCameraMovementActive(true);
+
         UIDebugLogger.Log(enableDebugLogs, source, this, caller, "ClosedAllUI (HUD active)");
     }
 
@@ -75,7 +77,7 @@ public class UIController : MonoBehaviour
         UIDebugLogger.Log(enableDebugLogs, source, this, caller, $"ToggledUI ({typeof(T).Name}) to {(willClose ? "Closing to HUD" : "Opening")}");
 
         if (willClose)
-            CloseAllUI(source, caller);
+            CloseAllUI(source, keepCameraLocked: false, caller);
         else
             OpenUI<T>(source, caller);
     }

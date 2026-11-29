@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "RightClick",
+                    "type": "Button",
+                    "id": "fc6e82d6-fd06-4d99-9eff-a860cb060cb3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "PauseTime",
                     "type": "Button",
                     "id": "3451bbc7-39f7-4e5a-bb8c-4d3c5bc7f79f",
@@ -235,6 +245,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bd822b90-7fdd-4890-936a-713ac5c33ead",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RightClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

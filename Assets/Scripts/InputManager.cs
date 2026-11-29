@@ -14,6 +14,7 @@ public class InputManager : MonoBehaviour
     // Cached Input Actions
     private InputAction moveAction;
     private InputAction interactAction;
+    private InputAction rightClickAction;
     private InputAction pauseTimeAction;
     private InputAction time1Action;
     private InputAction time2Action;
@@ -39,6 +40,7 @@ public class InputManager : MonoBehaviour
     // UnityEvents for single-frame button triggers
     [Header("Input Events")]
     public UnityEvent OnInteract = new();
+    public UnityEvent OnRightClick = new();
     public UnityEvent OnPauseTime = new();
     public UnityEvent OnTime1 = new();
     public UnityEvent OnTime2 = new();
@@ -70,6 +72,7 @@ public class InputManager : MonoBehaviour
         // Cache individual actions
         moveAction = playerMap.FindAction("Move");
         interactAction = playerMap.FindAction("Interact");
+        rightClickAction = playerMap.FindAction("RightClick");
         pauseTimeAction = playerMap.FindAction("PauseTime");
         time1Action = playerMap.FindAction("Time1");
         time2Action = playerMap.FindAction("Time2");
@@ -84,6 +87,9 @@ public class InputManager : MonoBehaviour
         // Hook up UnityEvent callbacks for button presses
         if (interactAction != null)
             interactAction.performed += _ => OnInteract?.Invoke();
+
+        if (rightClickAction != null)
+            rightClickAction.performed += _ => OnRightClick?.Invoke();
 
         if (pauseTimeAction != null)
             pauseTimeAction.performed += _ => OnPauseTime?.Invoke();
@@ -169,19 +175,19 @@ public class InputManager : MonoBehaviour
     {
         if (moveAction != null)
         {
-            if (isActive) moveAction.Enable(); 
+            if (isActive) moveAction.Enable();
             else { moveAction.Disable(); MoveInput = Vector2.zero; }
         }
 
         if (scrollAction != null)
         {
-            if (isActive) scrollAction.Enable(); 
+            if (isActive) scrollAction.Enable();
             else { scrollAction.Disable(); ScrollInput = Vector2.zero; }
         }
 
         if (panCameraAction != null)
         {
-            if (isActive) panCameraAction.Enable(); 
+            if (isActive) panCameraAction.Enable();
             else { panCameraAction.Disable(); IsPanPressed = false; }
         }
     }

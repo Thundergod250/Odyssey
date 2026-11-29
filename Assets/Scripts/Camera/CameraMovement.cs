@@ -14,7 +14,7 @@ public class CameraMovement : MonoBehaviour
     [SerializeField] private float maxZ = 50f;
 
     [Header("Zoom Settings")]
-    [SerializeField] private CinemachineFollow cinemachineFollow; 
+    [SerializeField] private CinemachineFollow cinemachineFollow;
     [SerializeField] private float zoomSpeed = 5f;
     [SerializeField] private float minZoomY = 10f;
     [SerializeField] private float maxZoomY = 50f;
@@ -31,7 +31,7 @@ public class CameraMovement : MonoBehaviour
         else
             cameraTransform = transform;
 
-        if (cinemachineFollow != null) 
+        if (cinemachineFollow != null)
             targetZoomY = cinemachineFollow.FollowOffset.y;
     }
 
@@ -47,11 +47,22 @@ public class CameraMovement : MonoBehaviour
         ClampPosition();
     }
 
-    public void EnableMovement() => isMovementEnabled = true;
+    public bool GetMovementEnabled() => isMovementEnabled;
 
-    public void DisableMovement() => isMovementEnabled = false;
+    public void EnableMovement()
+    {
+        isMovementEnabled = true;
+    }
 
-    public void SetMovementEnabled(bool enabled) => isMovementEnabled = enabled;
+    public void DisableMovement()
+    {
+        isMovementEnabled = false;
+    }
+
+    public void SetMovementEnabled(bool enabled)
+    {
+        isMovementEnabled = enabled;
+    }
 
     private void HandleWASDMovement()
     {
@@ -113,7 +124,7 @@ public class CameraMovement : MonoBehaviour
         // Smoothly interpolate current Follow Offset Y using unscaledDeltaTime
         Vector3 currentOffset = cinemachineFollow.FollowOffset;
         currentOffset.y = Mathf.Lerp(currentOffset.y, targetZoomY, Time.unscaledDeltaTime * zoomDamping);
-        
+
         cinemachineFollow.FollowOffset = currentOffset;
     }
 

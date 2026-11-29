@@ -2006,13 +2006,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3773365097504719742}
     - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
+      propertyPath: ghostPrefab
+      value: 
+      objectReference: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
+    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: targetCamera
       value: 
       objectReference: {fileID: 1858658822957560290}
     - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
+      propertyPath: validMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 2bdf3ec29f3338c4aa89c04d91b52aaa, type: 2}
+    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
+      propertyPath: cameraMovement
+      value: 
+      objectReference: {fileID: 3773365097504719742}
+    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: verticalOffset
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5083174196717886039, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
+      propertyPath: invalidMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 57ee8da9b8b21a94ca99ea35b806f290, type: 2}
     - target: {fileID: 5549227254697660228, guid: 5869c92291dd5a548b235970a9cd27c0, type: 3}
       propertyPath: uiController
       value: 
