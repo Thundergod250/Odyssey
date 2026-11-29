@@ -4,13 +4,7 @@ public class BaseInputs : MonoBehaviour
 {
     [SerializeField] private InputManager inputManager;
     [SerializeField] private BuildPlacementController placementController;
-
-    private UIController uiController;
-
-    private void Awake()
-    {
-        uiController = GameManager.Instance.UIController; 
-    }
+    [SerializeField] private UIController uiController;
 
     private void Start()
     {

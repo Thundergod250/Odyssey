@@ -15,6 +15,9 @@ public class ResourceManager : MonoBehaviour
     [Header("Initial Resources")]
     [SerializeField] private List<StartingResourceEntry> initialResources = new();
 
+    [Header("Debug")]
+    [SerializeField] private bool enableDebugLogs = true;
+
     private readonly Dictionary<ResourceDataSO, int> _quantities = new();
 
     public event Action<ResourceDataSO, int, int> OnResourceChanged;
@@ -63,7 +66,12 @@ public class ResourceManager : MonoBehaviour
         _quantities[resource] = updated;
 
         if (actualDelta != 0)
+        {
+            if (enableDebugLogs)
+                Debug.Log($"[ResourceManager] ADDED +{actualDelta} {resource.ResourceName} (Total: {updated})", this);
+
             OnResourceChanged?.Invoke(resource, updated, actualDelta);
+        }
 
         return updated;
     }
@@ -82,6 +90,10 @@ public class ResourceManager : MonoBehaviour
         int actualDelta = updated - current;
 
         _quantities[resource] = updated;
+
+        if (actualDelta != 0 && enableDebugLogs)
+            Debug.Log($"[ResourceManager] DEDUCTED {Mathf.Abs(actualDelta)} {resource.ResourceName} (Total: {updated})", this);
+
         OnResourceChanged?.Invoke(resource, updated, actualDelta);
         return true;
     }
@@ -97,7 +109,12 @@ public class ResourceManager : MonoBehaviour
         _quantities[resource] = updated;
 
         if (actualDelta != 0)
+        {
+            if (enableDebugLogs)
+                Debug.Log($"[ResourceManager] DEDUCTED {Mathf.Abs(actualDelta)} {resource.ResourceName} (Total: {updated})", this);
+
             OnResourceChanged?.Invoke(resource, updated, actualDelta);
+        }
 
         return updated;
     }
