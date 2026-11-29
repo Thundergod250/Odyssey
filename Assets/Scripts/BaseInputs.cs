@@ -3,8 +3,14 @@ using UnityEngine;
 public class BaseInputs : MonoBehaviour
 {
     [SerializeField] private InputManager inputManager;
-    [SerializeField] private UIController uiController;
     [SerializeField] private BuildPlacementController placementController;
+
+    private UIController uiController;
+
+    private void Awake()
+    {
+        uiController = GameManager.Instance.UIController; 
+    }
 
     private void Start()
     {

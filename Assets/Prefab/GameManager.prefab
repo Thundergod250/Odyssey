@@ -36,6 +36,7 @@ Transform:
   - {fileID: 1294165327857286913}
   - {fileID: 6496928686805216082}
   - {fileID: 3072611903866692003}
+  - {fileID: 7243810489074333678}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3060618381256490113
@@ -58,6 +59,7 @@ MonoBehaviour:
   UIController: {fileID: 0}
   CameraMovement: {fileID: 0}
   BuildPlacementController: {fileID: 5083174196717886039}
+  ResourceManager: {fileID: 3012405579110724023}
 --- !u!114 &2180939613544456180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -444,3 +446,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ba2c6960347dcf48b89814f037c3295, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorManager
+--- !u!1001 &8776803580385209004
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8149272258372382502}
+    m_Modifications:
+    - target: {fileID: 456122535201888994, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_Name
+      value: ResourceManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+--- !u!114 &3012405579110724023 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5765538479583795995, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+  m_PrefabInstance: {fileID: 8776803580385209004}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26cbc997e377b9f4385dc1f66b8f371b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceManager
+--- !u!4 &7243810489074333678 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2110595137942494530, guid: d2aa4187c953b144f9ba12269ee909b8, type: 3}
+  m_PrefabInstance: {fileID: 8776803580385209004}
+  m_PrefabAsset: {fileID: 0}

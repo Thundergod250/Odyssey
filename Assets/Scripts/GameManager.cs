@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public UIController UIController;
     public CameraMovement CameraMovement;
     public BuildPlacementController BuildPlacementController; 
+    public ResourceManager ResourceManager;
 
     private void Awake()
     {
