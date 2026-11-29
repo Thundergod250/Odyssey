@@ -35,7 +35,6 @@ public class BillboardTarget : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.BillboardManager != null)
             return GameManager.Instance.BillboardManager;
 
-        Debug.LogWarning($"[BillboardTarget] Missing BillboardManager on {gameObject.name}.", this);
         return null;
     }
 }

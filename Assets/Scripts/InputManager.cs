@@ -25,6 +25,8 @@ public class InputManager : MonoBehaviour
     private InputAction escapeAction;
     private InputAction scrollAction;
     private InputAction panCameraAction;
+    private InputAction rotateLeftAction;
+    private InputAction rotateRightAction;
 
     // Public properties for continuous axes/states
     public Vector2 MoveInput { get; private set; }
@@ -48,6 +50,8 @@ public class InputManager : MonoBehaviour
     public UnityEvent OnBuild = new();
     public UnityEvent OnDebug = new();
     public UnityEvent OnEscape = new();
+    public UnityEvent OnRotateLeft = new();
+    public UnityEvent OnRotateRight = new();
 
     private void Awake()
     {
@@ -83,6 +87,14 @@ public class InputManager : MonoBehaviour
         escapeAction = playerMap.FindAction("Escape");
         scrollAction = playerMap.FindAction("Scroll");
         panCameraAction = playerMap.FindAction("PanCamera");
+        rotateLeftAction = playerMap.FindAction("Q") ?? playerMap.FindAction("RotateLeft");
+        rotateRightAction = playerMap.FindAction("E") ?? playerMap.FindAction("RotateRight");
+
+        if (rotateLeftAction == null)
+            Debug.LogWarning("[InputManager] Action 'Q' (or 'RotateLeft') not found in Player map.");
+
+        if (rotateRightAction == null)
+            Debug.LogWarning("[InputManager] Action 'E' (or 'RotateRight') not found in Player map.");
 
         // Hook up UnityEvent callbacks for button presses
         if (interactAction != null)
@@ -111,6 +123,12 @@ public class InputManager : MonoBehaviour
 
         if (escapeAction != null)
             escapeAction.performed += _ => OnEscape?.Invoke();
+
+        if (rotateLeftAction != null)
+            rotateLeftAction.performed += _ => OnRotateLeft?.Invoke();
+
+        if (rotateRightAction != null)
+            rotateRightAction.performed += _ => OnRotateRight?.Invoke();
 
         // Handle hold states for camera panning
         if (panCameraAction != null)
@@ -189,6 +207,18 @@ public class InputManager : MonoBehaviour
         {
             if (isActive) panCameraAction.Enable();
             else { panCameraAction.Disable(); IsPanPressed = false; }
+        }
+
+        if (rotateLeftAction != null)
+        {
+            if (isActive) rotateLeftAction.Enable();
+            else rotateLeftAction.Disable();
+        }
+
+        if (rotateRightAction != null)
+        {
+            if (isActive) rotateRightAction.Enable();
+            else rotateRightAction.Disable();
         }
     }
 }

@@ -7,6 +7,10 @@ public class CameraMovement : MonoBehaviour
     [SerializeField] private float wasdSpeed = 25f;
     [SerializeField] private float dragSpeed = 0.5f;
 
+    [Header("Rotation Settings (90° Steps)")]
+    [SerializeField] private float rotationStepAngle = 90f;
+    [SerializeField] private float rotationSpeed = 12f;
+
     [Header("Map Boundaries (Relative to 0,0,0)")]
     [SerializeField] private float minX = -50f;
     [SerializeField] private float maxX = 50f;
@@ -21,8 +25,24 @@ public class CameraMovement : MonoBehaviour
     [SerializeField] private float zoomDamping = 10f;
 
     private Transform cameraTransform;
+    private InputManager subscribedInput;
+    private Vector3 baseFollowOffset;
+    private float currentYaw;
+    private float targetYaw;
     private float targetZoomY;
     private bool isMovementEnabled = true;
+
+    private void Awake()
+    {
+        currentYaw = 0f;
+        targetYaw = 0f;
+
+        if (cinemachineFollow != null)
+        {
+            baseFollowOffset = cinemachineFollow.FollowOffset;
+            targetZoomY = baseFollowOffset.y;
+        }
+    }
 
     private void Start()
     {
@@ -31,17 +51,60 @@ public class CameraMovement : MonoBehaviour
         else
             cameraTransform = transform;
 
-        if (cinemachineFollow != null)
-            targetZoomY = cinemachineFollow.FollowOffset.y;
+        if (cinemachineFollow != null && baseFollowOffset == Vector3.zero)
+        {
+            baseFollowOffset = cinemachineFollow.FollowOffset;
+            targetZoomY = baseFollowOffset.y;
+        }
+
+        TrySubscribeInput();
+    }
+
+    private void OnEnable()
+    {
+        TrySubscribeInput();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeInput();
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeInput();
+    }
+
+    private void TrySubscribeInput()
+    {
+        InputManager manager = GameManager.Instance != null ? GameManager.Instance.InputManager : null;
+        if (manager == null || manager == subscribedInput) return;
+
+        UnsubscribeInput();
+        subscribedInput = manager;
+        subscribedInput.OnRotateLeft.AddListener(RotateLeft);
+        subscribedInput.OnRotateRight.AddListener(RotateRight);
+    }
+
+    private void UnsubscribeInput()
+    {
+        if (subscribedInput == null) return;
+
+        subscribedInput.OnRotateLeft.RemoveListener(RotateLeft);
+        subscribedInput.OnRotateRight.RemoveListener(RotateRight);
+        subscribedInput = null;
     }
 
     private void Update()
     {
+        if (subscribedInput == null)
+            TrySubscribeInput();
+
         if (isMovementEnabled)
         {
             HandleWASDMovement();
             HandleMouseDragMovement();
-            HandleZoom();
+            HandleRotationAndZoom();
         }
 
         ClampPosition();
@@ -64,11 +127,55 @@ public class CameraMovement : MonoBehaviour
         isMovementEnabled = enabled;
     }
 
+    public void RotateLeft()
+    {
+        if (!isMovementEnabled) return;
+        targetYaw -= rotationStepAngle;
+    }
+
+    public void RotateRight()
+    {
+        if (!isMovementEnabled) return;
+        targetYaw += rotationStepAngle;
+    }
+
+    private void HandleRotationAndZoom()
+    {
+        if (cinemachineFollow == null) return;
+
+        currentYaw = Mathf.Lerp(currentYaw, targetYaw, Time.unscaledDeltaTime * rotationSpeed);
+
+        if (subscribedInput != null)
+        {
+            Vector2 scrollInput = subscribedInput.ScrollInput;
+            if (scrollInput.y != 0)
+            {
+                targetZoomY -= Mathf.Sign(scrollInput.y) * zoomSpeed;
+                targetZoomY = Mathf.Clamp(targetZoomY, minZoomY, maxZoomY);
+            }
+        }
+
+        baseFollowOffset.y = Mathf.Lerp(
+            baseFollowOffset.y,
+            targetZoomY,
+            Time.unscaledDeltaTime * zoomDamping
+        );
+
+        Vector3 horizontalOffset = new Vector3(baseFollowOffset.x, 0f, baseFollowOffset.z);
+        Vector3 rotatedHorizontal = Quaternion.Euler(0f, currentYaw, 0f) * horizontalOffset;
+
+        cinemachineFollow.FollowOffset = new Vector3(
+            rotatedHorizontal.x,
+            baseFollowOffset.y,
+            rotatedHorizontal.z
+        );
+    }
+
     private void HandleWASDMovement()
     {
-        if (GameManager.Instance == null || GameManager.Instance.InputManager == null) return;
+        if (subscribedInput == null) return;
 
-        Vector2 inputVal = GameManager.Instance.InputManager.MoveInput;
+        Vector2 inputVal = subscribedInput.MoveInput;
         if (inputVal == Vector2.zero) return;
 
         Vector3 forward = cameraTransform.forward;
@@ -85,9 +192,9 @@ public class CameraMovement : MonoBehaviour
 
     private void HandleMouseDragMovement()
     {
-        if (GameManager.Instance == null || GameManager.Instance.InputManager == null) return;
+        if (subscribedInput == null) return;
 
-        if (GameManager.Instance.InputManager.IsPanPressed)
+        if (subscribedInput.IsPanPressed)
         {
             Vector2 mouseDelta = UnityEngine.InputSystem.Mouse.current.delta.ReadValue();
 
@@ -106,26 +213,6 @@ public class CameraMovement : MonoBehaviour
                 transform.position += worldMove;
             }
         }
-    }
-
-    private void HandleZoom()
-    {
-        if (GameManager.Instance == null || GameManager.Instance.InputManager == null || cinemachineFollow == null) return;
-
-        Vector2 scrollInput = GameManager.Instance.InputManager.ScrollInput;
-
-        if (scrollInput.y != 0)
-        {
-            // Calculate new target Y offset based on scroll wheel direction
-            targetZoomY -= Mathf.Sign(scrollInput.y) * zoomSpeed;
-            targetZoomY = Mathf.Clamp(targetZoomY, minZoomY, maxZoomY);
-        }
-
-        // Smoothly interpolate current Follow Offset Y using unscaledDeltaTime
-        Vector3 currentOffset = cinemachineFollow.FollowOffset;
-        currentOffset.y = Mathf.Lerp(currentOffset.y, targetZoomY, Time.unscaledDeltaTime * zoomDamping);
-
-        cinemachineFollow.FollowOffset = currentOffset;
     }
 
     private void ClampPosition()
