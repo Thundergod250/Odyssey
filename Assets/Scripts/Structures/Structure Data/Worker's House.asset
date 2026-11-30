@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac79b551c22edd4da8a35255e1baefe, type: 3}
+  m_Name: Worker's House
+  m_EditorClassIdentifier: Assembly-CSharp::StructureDataSO
+  category: 1
+  picture: {fileID: 0}
+  description: Recruits and Houses 1 Worker
+  maxCount: -1
+  ghostPrefab: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
+  prefab: {fileID: 4292344818662217412, guid: ba16f4b1ee94d4446b90c647d5f91941, type: 3}

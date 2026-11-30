@@ -4,10 +4,15 @@ using UnityEngine;
 
 public class BuildingManager : MonoBehaviour
 {
+    [Header("Available Structures")]
+    [SerializeField] private List<StructureDataSO> availableStructures = new();
+
     [Header("Debug")]
     [SerializeField] private bool enableDebugLogs = true;
 
     private readonly Dictionary<StructureDataSO, int> _activeCounts = new();
+
+    public IReadOnlyList<StructureDataSO> AvailableStructures => availableStructures;
     public event Action<StructureDataSO, int, int> OnStructureCountChanged;
 
     public int GetCount(StructureDataSO structure)

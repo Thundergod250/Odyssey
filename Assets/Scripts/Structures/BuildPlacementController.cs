@@ -38,6 +38,29 @@ public class BuildPlacementController : MonoBehaviour
         if (cameraMovement == null) cameraMovement = FindAnyObjectByType<CameraMovement>();
     }
 
+    public void StartPlacement(StructureDataSO structureData)
+    {
+        if (structureData == null) return;
+
+        BuildingManager buildingManager = GameManager.Instance != null
+            ? GameManager.Instance.BuildingManager
+            : FindAnyObjectByType<BuildingManager>();
+
+        if (buildingManager != null && !buildingManager.CanBuildMore(structureData))
+        {
+            Debug.LogWarning($"[BuildPlacementController] Max count reached for {structureData.StructureName}.", this);
+            return;
+        }
+
+        if (structureData.GhostPrefab != null)
+            ghostPrefab = structureData.GhostPrefab;
+
+        if (structureData.Prefab != null)
+            structurePrefab = structureData.Prefab;
+
+        StartPlacement();
+    }
+
     public void StartPlacement()
     {
         if (ghostPrefab == null) return;

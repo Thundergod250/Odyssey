@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac79b551c22edd4da8a35255e1baefe, type: 3}
+  m_Name: Gas Extractor
+  m_EditorClassIdentifier: Assembly-CSharp::StructureDataSO
+  category: 0
+  picture: {fileID: 0}
+  description: Pulls out Gas from Ground
+  maxCount: -1
+  ghostPrefab: {fileID: 7804073640312211656, guid: b0cf36f8ba6df4a4ebc22fb6881ec1ff, type: 3}
+  prefab: {fileID: 1835005088077679175, guid: 20886a5f8beb2ae4dae2e7cb4f241cb5, type: 3}

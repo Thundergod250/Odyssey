@@ -44,3 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74556b2590ecc884b9639ea936771f8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingManager
+  availableStructures:
+  - {fileID: 11400000, guid: 71ae06b6b30fc694babc18ae6a4257c3, type: 2}
+  - {fileID: 11400000, guid: e492619773de30345b2ce2641762e77c, type: 2}
+  enableDebugLogs: 1
