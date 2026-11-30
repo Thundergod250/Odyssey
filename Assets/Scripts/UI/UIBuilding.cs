@@ -4,17 +4,15 @@ using UnityEngine.UI;
 public class UIBuilding : UIPanel
 {
     [SerializeField] private Button buildButton;
-    [SerializeField] private BuildPlacementController placementController;
     [SerializeField] private UIController uiController;
+    private BuildPlacementController placementController;
 
-    private void Awake()
-    {
-        if (uiController == null && GameManager.Instance != null)
-            uiController = GameManager.Instance.UIController;
-    }
+    private void Awake() => ResolveReferences();
 
     private void OnEnable()
     {
+        ResolveReferences();
+
         if (buildButton != null)
             buildButton.onClick.AddListener(HandleBuildButtonClicked);
     }
@@ -25,18 +23,35 @@ public class UIBuilding : UIPanel
             buildButton.onClick.RemoveListener(HandleBuildButtonClicked);
     }
 
+    private void Update()
+    {
+        if (placementController == null || uiController == null)
+        {
+            ResolveReferences();
+        }
+    }
+
+    private void ResolveReferences()
+    {
+        if (GameManager.Instance == null) return;
+
+        if (placementController == null)
+            placementController = GameManager.Instance.BuildPlacementController;
+
+        if (uiController == null)
+            uiController = GameManager.Instance.UIController;
+    }
+
     private void HandleBuildButtonClicked()
     {
+        ResolveReferences();
+
         if (placementController != null)
             placementController.StartPlacement();
         else
             Debug.LogWarning("[UIBuilding] BuildPlacementController reference is missing.", this);
 
-        UIController activeUI = uiController != null
-            ? uiController
-            : (GameManager.Instance != null ? GameManager.Instance.UIController : null);
-
-        if (activeUI != null)
-            activeUI.CloseAllUI(this, keepCameraLocked: true);
+        if (uiController != null)
+            uiController.CloseAllUI(this, keepCameraLocked: true);
     }
 }

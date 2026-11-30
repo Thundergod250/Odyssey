@@ -6,19 +6,16 @@ public class UIResource : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform mainContainer;
     [SerializeField] private UIResourcePair pairPrefab;
-    [SerializeField] private ResourceManager resourceManager;
 
     [Header("Tracked Resources (In Display Order)")]
     [SerializeField] private List<ResourceDataSO> trackedResources = new();
 
+    private ResourceManager resourceManager;
     private readonly Dictionary<ResourceDataSO, UIResourcePair> _spawnedPairs = new();
-    private ResourceManager _subscribedManager;
+    private bool _isSubscribed;
 
     private void Awake()
     {
-        if (mainContainer == null)
-            mainContainer = transform.Find("Main Container");
-
         UIMainHUD parentHud = GetComponentInParent<UIMainHUD>();
         if (parentHud != null && parentHud.UIResource == null)
             parentHud.UIResource = this;
@@ -26,9 +23,7 @@ public class UIResource : MonoBehaviour
 
     private void OnEnable()
     {
-        ResolveManager();
-        Subscribe(true);
-        RebuildOrRefresh();
+        TryBindAndRefresh();
     }
 
     private void OnDisable()
@@ -36,32 +31,52 @@ public class UIResource : MonoBehaviour
         Subscribe(false);
     }
 
-    private void ResolveManager()
+    private void Update()
     {
-        if (resourceManager == null && GameManager.Instance != null)
+        if (resourceManager == null || !_isSubscribed)
+        {
+            TryBindAndRefresh();
+        }
+    }
+
+    private bool ResolveManager()
+    {
+        if (resourceManager != null)
+            return true;
+
+        if (GameManager.Instance != null && GameManager.Instance.ResourceManager != null)
             resourceManager = GameManager.Instance.ResourceManager;
 
-        if (resourceManager == null)
-            resourceManager = FindAnyObjectByType<ResourceManager>();
+        return resourceManager != null;
+    }
+
+    private bool TryBindAndRefresh()
+    {
+        if (!ResolveManager())
+            return false;
+
+        Subscribe(true);
+        RebuildOrRefresh();
+        return true;
     }
 
     private void Subscribe(bool enable)
     {
-        if (enable)
+        if (resourceManager == null)
         {
-            if (resourceManager != null && _subscribedManager != resourceManager)
-            {
-                if (_subscribedManager != null)
-                    _subscribedManager.OnResourceChanged -= HandleResourceChanged;
-
-                resourceManager.OnResourceChanged += HandleResourceChanged;
-                _subscribedManager = resourceManager;
-            }
+            _isSubscribed = false;
+            return;
         }
-        else if (_subscribedManager != null)
+
+        if (enable && !_isSubscribed)
         {
-            _subscribedManager.OnResourceChanged -= HandleResourceChanged;
-            _subscribedManager = null;
+            resourceManager.OnResourceChanged += HandleResourceChanged;
+            _isSubscribed = true;
+        }
+        else if (!enable && _isSubscribed)
+        {
+            resourceManager.OnResourceChanged -= HandleResourceChanged;
+            _isSubscribed = false;
         }
     }
 
@@ -69,14 +84,15 @@ public class UIResource : MonoBehaviour
     {
         if (mainContainer == null || pairPrefab == null) return;
 
-        // Clear any pre-placed template/duplicate children under Main Container
+        if (!ResolveManager())
+            return;
+
         for (int i = mainContainer.childCount - 1; i >= 0; i--)
         {
             Destroy(mainContainer.GetChild(i).gameObject);
         }
         _spawnedPairs.Clear();
 
-        ResolveManager();
         Subscribe(true);
 
         foreach (ResourceDataSO res in trackedResources)
@@ -85,7 +101,7 @@ public class UIResource : MonoBehaviour
 
             UIResourcePair pair = Instantiate(pairPrefab, mainContainer);
             pair.name = $"UIResourcePair_{res.ResourceName}";
-            int currentAmount = resourceManager != null ? resourceManager.GetAmount(res) : res.StartingAmount;
+            int currentAmount = resourceManager.GetAmount(res);
             pair.Setup(res, currentAmount);
             _spawnedPairs[res] = pair;
         }
