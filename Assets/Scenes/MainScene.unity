@@ -1197,21 +1197,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1089350562056618853, guid: 12823798d70de874783508dc8c48dc8b, type: 3}
   m_PrefabInstance: {fileID: 3767049725841902517}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &748097961764496206
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7811897405246740319}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.46780875, y: 0.000000038633445, z: -0.000000020448581, w: 0.8838297}
-  m_LocalPosition: {x: 0, y: 150, z: -35.9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &861471496788406506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1403,25 +1388,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5738728968297704424, guid: 60b365bdbc8ac3d4bb36c5cf133f3fc7, type: 3}
   m_PrefabInstance: {fileID: 1156941427557545820}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1479874025115289018
+--- !u!114 &1479874025115289018 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 7710455998689512655, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+  m_PrefabInstance: {fileID: 2059693403603776255}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7811897405246740319}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b617507da6d07e749b7efdb34e1173e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
-  TrackerSettings:
-    BindingMode: 4
-    PositionDamping: {x: 0.01, y: 0.01, z: 0.05}
-    AngularDampingMode: 0
-    RotationDamping: {x: 1, y: 1, z: 1}
-    QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 50, z: -34}
 --- !u!20 &1858658822957560290
 Camera:
   m_ObjectHideFlags: 0
@@ -1473,6 +1450,67 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!1001 &2059693403603776255
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2026366557721533299, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_Name
+      value: Cinemachine Follow Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -35.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8838297
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.46780875
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000038633445
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.000000020448581
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457583628176007326, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9005457711499460220, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
+      propertyPath: Target.TrackingTarget
+      value: 
+      objectReference: {fileID: 4876662364185804524}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 74686bb2c5897704f9ceee007d3a0ad1, type: 3}
 --- !u!1001 &2768451315028606128
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2000,78 +2038,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!114 &6564277176572265886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7811897405246740319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
-  Composition:
-    ScreenPosition: {x: 0, y: 0}
-    DeadZone:
-      Enabled: 0
-      Size: {x: 0.2, y: 0.2}
-    HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
-      Offset: {x: 0, y: 0}
-  CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0.5, y: 0.5}
-  Lookahead:
-    Enabled: 0
-    Time: 0
-    Smoothing: 0
-    IgnoreY: 0
---- !u!114 &6699237826454869315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7811897405246740319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
-  Priority:
-    Enabled: 0
-    m_Value: 0
-  OutputChannel: 1
-  StandbyUpdate: 2
-  m_StreamingVersion: 20241001
-  m_LegacyPriority: 0
-  Target:
-    TrackingTarget: {fileID: 4876662364185804524}
-    LookAtTarget: {fileID: 0}
-    CustomLookAtTarget: 0
-  Lens:
-    FieldOfView: 60.000004
-    OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 1300
-    Dutch: 0
-    ModeOverride: 0
-    PhysicalProperties:
-      GateFit: 2
-      SensorSize: {x: 21.946, y: 16.002}
-      LensShift: {x: 0, y: 0}
-      FocusDistance: 10
-      Iso: 200
-      ShutterSpeed: 0.005
-      Aperture: 16
-      BladeCount: 5
-      Curvature: {x: 2, y: 11}
-      BarrelClipping: 0.25
-      Anamorphism: 0
-  BlendHint: 0
 --- !u!1001 &7521981624574244385
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2129,25 +2095,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db76ec6332ab6b04185c914df4c802bb, type: 3}
---- !u!1 &7811897405246740319
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 748097961764496206}
-  - component: {fileID: 6699237826454869315}
-  - component: {fileID: 1479874025115289018}
-  - component: {fileID: 6564277176572265886}
-  m_Layer: 0
-  m_Name: Cinemachine Follow Camera
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!1001 &7915358740298140746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2364,6 +2311,6 @@ SceneRoots:
   - {fileID: 861471496788406506}
   - {fileID: 6404356005349665709}
   - {fileID: 479678418}
-  - {fileID: 748097961764496206}
+  - {fileID: 2059693403603776255}
   - {fileID: 4845355789336268809}
   - {fileID: 66942352}
