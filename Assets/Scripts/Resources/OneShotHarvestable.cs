@@ -35,7 +35,9 @@ public class OneShotHarvestable : HarvestableBase
             StopCoroutine(_loadRoutine);
             _loadRoutine = null;
         }
-        harvestProgress = 0f;
+
+        SetProgress(0f);
+        SetLoadingBarActive(false);
     }
 
     private IEnumerator HarvestOnceRoutine()
@@ -50,5 +52,7 @@ public class OneShotHarvestable : HarvestableBase
 
         if (_consumed)
             Destroy(gameObject);
+        else
+            SetLoadingBarActive(false);
     }
 }
